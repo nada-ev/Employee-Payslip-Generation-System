@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Payslip</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script>
+
+function printPayslip(){
+
+document.getElementById("gross").style.fontWeight="bold";
+document.getElementById("net").style.fontWeight="bold";
+
+window.print();
+
+alert("Print Success");
+
+}
+
+</script>
+
+</head>
+
+<body style="background:#eef2f7;">
+
+<div class="container mt-5">
+
+<div class="card shadow p-4">
+
+<h2 class="text-center text-primary">Employee Payslip</h2>
+
+<hr>
+
+<p><b>Employee ID :</b> {{ emp.emp_id }}</p>
+<p><b>Name :</b> {{ emp.name }}</p>
+<p><b>Designation :</b> {{ emp.designation }}</p>
+
+<hr>
+
+<p><b>Basic Salary :</b> {{ emp.basic_salary }}</p>
+<p><b>HRA :</b> {{ hra }}</p>
+<p><b>DA :</b> {{ da }}</p>
+<p><b>Allowance :</b> {{ allow }}</p>
+
+<p><b>PF Deduction :</b> {{ pf }}</p>
+<p><b>ESI Deduction :</b> {{ esi }}</p>
+
+<p><b>Leave Deduction :</b> {{ leave_deduction }}</p>
+
+<hr>
+
+<h4 id="gross" class="text-success">
+Gross Salary : {{ gross }}
+</h4>
+
+<h3 id="net" class="text-danger">
+Net Salary : {{ net }}
+</h3>
+
+<br>
+
+<button onclick="printPayslip()" class="btn btn-success">
+Print Payslip
+</button>
+
+<a href="/" class="btn btn-secondary">
+Back to Home
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
